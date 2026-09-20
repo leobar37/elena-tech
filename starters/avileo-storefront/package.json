@@ -1,0 +1,37 @@
+{
+  "name": "avileo-storefront-starter",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Starter público de tienda web Avileo: catálogo, carrito y checkout con el SDK público de Avileo.",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.100.10",
+    "@tanstack/react-router": "^1.170.1",
+    "@tanstack/react-start": "^1.168.2",
+    "@tarileo/avileo-sdk": "0.3.0",
+    "lucide-react": "^0.562.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.2",
+    "@testing-library/react": "^16.3.2",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.5",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "jsdom": "^28.1.0",
+    "tailwindcss": "4.3.2",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.4",
+    "vite-tsconfig-paths": "^6.1.1",
+    "vitest": "^3.2.4"
+  }
+}

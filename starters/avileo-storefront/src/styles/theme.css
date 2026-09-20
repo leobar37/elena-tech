@@ -1,0 +1,77 @@
+@import 'tailwindcss';
+@import '@tarileo/avileo-sdk/react/styles.css';
+
+/*
+ * Tokens neutrales del starter. El negocio personaliza aquí su paleta:
+ * cambiar estos valores recolorea toda la tienda (clases bg-brand, text-ink,
+ * border-line, ...) y el asistente (variables --primary/--card/...).
+ */
+@theme {
+  /* Color de acción del sitio. */
+  --color-brand: #2563eb;
+  --color-brand-strong: #1d4ed8;
+  --color-brand-foreground: #ffffff;
+
+  /* Texto: tinta principal y secundaria. */
+  --color-ink: #0f172a;
+  --color-ink-soft: #475569;
+  --color-ink-faint: #94a3b8;
+
+  /* Fondos: superficie del sitio y variante atenuada. */
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f5f9;
+
+  /* Bordes y separadores. */
+  --color-line: #e2e8f0;
+
+  /* Radios: tarjetas y botones/píldoras. */
+  --radius-tile: 0.75rem;
+  --radius-pill: 9999px;
+
+  /* Tipografía: pila system-ui, sin fuentes externas. */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+}
+
+/*
+ * Variables que consumen las tarjetas y el chat del SDK de Avileo
+ * (canales HSL). Mantener alineadas con los tokens de arriba.
+ */
+:root {
+  --background: 210 40% 98%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --primary: 221 83% 53%;
+  --primary-foreground: 0 0% 100%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 47%;
+  --border: 214 32% 91%;
+  --destructive: 0 72% 51%;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface-muted text-ink;
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Respetar la preferencia del sistema de reducir movimiento. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

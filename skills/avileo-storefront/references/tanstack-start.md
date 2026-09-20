@@ -1,6 +1,16 @@
 # TanStack Start storefront
 
-Use the current official scaffold:
+Prefer the official starter over a manual scaffold:
+
+```sh
+git clone --depth 1 https://github.com/leobar37/elena-tech
+cp -r elena-tech/starters/avileo-storefront mi-negocio
+```
+
+It already provides the composition below (shared client, provider, catalog
+routes, guest cart, checkout, optional assistant, tests and build config) with
+a neutral theme. Use the manual scaffold only when the starter does not fit:
+
 
 ```sh
 npx @tanstack/cli@latest create

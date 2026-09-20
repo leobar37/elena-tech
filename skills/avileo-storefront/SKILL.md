@@ -7,7 +7,7 @@ description: >
   web, ecommerce app, TanStack Start, AvileoProvider, or public SDK requests.
 license: MIT
 metadata:
-  version: '0.1.0'
+  version: '0.2.0'
 ---
 
 # Avileo storefront
@@ -48,8 +48,12 @@ choosing a package or key.
 4. Select the SDK source explicitly: local `workspace:*`/`file:` for confirmed
    development checkouts, or the pinned published release otherwise. Configure
    the API URL separately.
-5. Scaffold TanStack Start, add the selected SDK source, and configure the API
-   URL and Client Key through public environment variables.
+5. Start from the official starter
+   (`leobar37/elena-tech` → `starters/avileo-storefront`) instead of scaffolding
+   by hand; it already wires provider, catalog, cart, checkout, assistant and
+   tests. Fall back to a manual TanStack Start scaffold only when the starter
+   does not fit, and configure the API URL and Client Key through public
+   environment variables either way.
 6. Create one shared `createAvileo` client for loaders/helpers and mount one
    `AvileoProvider` at the React root.
 7. Build the smallest vertical slice first: business profile + catalog. Add
@@ -63,13 +67,34 @@ the dependency; never assume a local package automatically targets a local API.
 
 ## Quick start
 
+The fastest path is the official starter. Clone it, install, and configure:
+
+```sh
+git clone --depth 1 https://github.com/leobar37/elena-tech
+cp -r elena-tech/starters/avileo-storefront mi-negocio
+cd mi-negocio && bun install
+```
+
+```env
+VITE_AVILEO_API_URL=https://avileo.theelena.me
+VITE_AVILEO_CLIENT_KEY=avileo_pk_...
+# VITE_AVILEO_ASSISTANT=false   # desactiva el asistente de chat
+```
+
+Personalize `src/lib/site-config.ts` (identity, contact, locale) and the theme
+tokens in `src/styles/theme.css`. The starter's README documents the full
+onboarding flow, including how an agent obtains the Client Key through
+`avileo-catalog`.
+
+Manual scaffold alternative:
+
 ```sh
 npx @tanstack/cli@latest create
 npm install @tarileo/avileo-sdk@0.3.0 @tanstack/react-query
 ```
 
 ```env
-VITE_AVILEO_API_URL=https://api.avileo.com
+VITE_AVILEO_API_URL=https://avileo.theelena.me
 VITE_AVILEO_CLIENT_KEY=avileo_pk_...
 ```
 
@@ -116,9 +141,14 @@ contract rather than building a second chat runtime.
 
 ## Canonical implementation
 
-The code-grounded TanStack Start reference is `apps/stuff/elite-coffee` in the
-Elena Tech monorepo. Reuse its architecture—not its branding, business data,
-copy, payment configuration, or secrets.
+The public code-grounded starting point is the official starter at
+`leobar37/elena-tech` → `starters/avileo-storefront`: a lean TanStack Start
+app with `AvileoProvider`, catalog, guest cart, checkout, and the optional
+storefront assistant, MIT-licensed and free of any client branding.
+
+The internal, full-featured production reference is `apps/stuff/elite-coffee`
+in the private Elena Tech monorepo; it is unreachable for external sessions and
+must not be presented as a clonable resource. Reuse architecture ideas only.
 
 Read [Validation and delivery](references/validation.md) before reporting the
 app as ready.

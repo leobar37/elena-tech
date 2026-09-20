@@ -10,7 +10,6 @@ This repository is a generated mirror. The normative source lives in
 | -------------------- | ------------------------------------------------------------------- | ---------------------------------------------------------- |
 | `avileo-key-routing` | Chooses the correct Avileo credential boundary before an operation. | Does not execute privileged operations.                    |
 | `avileo-catalog`     | Safely inspects and manages a registered Avileo `tienda` catalog.   | Requires injected `AVILEO_AGENT_API_KEY` (`avileo_sk_`).   |
-| `avileo-storefront`  | Builds a public catalog/storefront with TanStack Start and the SDK. | Uses a publishable tenant-bound Client Key (`avileo_pk_`). |
 
 Install the catalog skill for Codex, Claude Code, or another compatible host:
 
@@ -24,6 +23,19 @@ checkout, or assistant:
 ```sh
 npx skills add leobar37/elena-tech --skill avileo-storefront
 ```
+
+## Starter
+
+`starters/avileo-storefront` is the official lean TanStack Start template for a
+public Avileo storefront: SDK provider, catalog, guest cart, checkout and the
+optional chat assistant, with a neutral theme and no client branding. Clone it
+instead of scaffolding by hand:
+
+```sh
+git clone --depth 1 https://github.com/leobar37/elena-tech
+cp -r elena-tech/starters/avileo-storefront mi-negocio
+```
+
 
 ## Credential policy
 
