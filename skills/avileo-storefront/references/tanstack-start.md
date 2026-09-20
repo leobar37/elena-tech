@@ -7,11 +7,23 @@ npx @tanstack/cli@latest create
 ```
 
 Choose TanStack Start, the project's package manager, React Query, TypeScript,
-and Tailwind only when the product needs it. Then install the pinned Avileo SDK:
+and Tailwind only when the product needs it. Then choose the Avileo SDK source:
 
 ```sh
 npm install @tarileo/avileo-sdk@0.3.0 @tanstack/react-query
 ```
+
+For a confirmed Elena Tech source checkout, use the local package instead:
+
+- inside the same Bun workspace, declare `"@tarileo/avileo-sdk": "workspace:*"`;
+- from an external application, declare
+  `"@tarileo/avileo-sdk": "file:<verified-path-to-apps/avileo/sdk>"`;
+- build the source package first with
+  `bun run --cwd "$AVILEO_MONOREPO_ROOT" --filter @tarileo/avileo-sdk build`.
+
+Never guess the file path. If no checkout was supplied or verified, keep the
+pinned published dependency. Confirm the installed package resolves to the
+selected workspace or file path before implementing the storefront.
 
 ## Environment
 
@@ -21,19 +33,20 @@ VITE_AVILEO_CLIENT_KEY=avileo_pk_...
 ```
 
 The Client Key is public but must still come from environment configuration so
-it can be rotated without editing source. Never add an Agent Key to the project.
-Do not let local development silently target production: default dev to the
-local/Tailscale Avileo backend and require an explicit production API URL.
+it can be rotated without editing source. Package source and API target are
+independent: a local SDK still defaults to production unless
+`VITE_AVILEO_API_URL` is set. For local development, require the confirmed
+local/Tailscale backend URL and never silently fall back to production.
 
 ## Shared SDK client
 
 ```ts
 import { createAvileo } from '@tarileo/avileo-sdk';
 
-const baseUrl = (import.meta.env.VITE_AVILEO_API_URL || 'http://localhost:5201').replace(
-  /\/+$/,
-  '',
-);
+const baseUrl = import.meta.env.VITE_AVILEO_API_URL?.replace(/\/+$/, '');
+if (!baseUrl) {
+  throw new Error('VITE_AVILEO_API_URL is required');
+}
 const clientKey = import.meta.env.VITE_AVILEO_CLIENT_KEY || '';
 
 export const avileo = createAvileo({ baseUrl, clientKey });

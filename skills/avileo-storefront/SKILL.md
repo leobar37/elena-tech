@@ -14,7 +14,8 @@ metadata:
 
 Use this skill to build a public customer application for exactly one Avileo
 business. The preferred stack is TanStack Start + React Query with
-`@tarileo/avileo-sdk@0.3.0`.
+the local workspace SDK when a source checkout is explicitly available; otherwise
+use the pinned `@tarileo/avileo-sdk@0.3.0` release.
 
 This is not a catalog-administration skill. Private product, variant, category,
 asset, import, and inventory changes belong to `avileo-catalog`.
@@ -44,14 +45,21 @@ choosing a package or key.
 2. Confirm the target business matches the connected catalog credential. Never
    offer business creation, selection, or switching as an executable option.
 3. Obtain an approved `avileo_pk_` through the catalog skill when needed.
-4. Scaffold TanStack Start with the official current CLI and add the public SDK.
-5. Configure API URL and Client Key through public environment variables.
+4. Select the SDK source explicitly: local `workspace:*`/`file:` for confirmed
+   development checkouts, or the pinned published release otherwise. Configure
+   the API URL separately.
+5. Scaffold TanStack Start, add the selected SDK source, and configure the API
+   URL and Client Key through public environment variables.
 6. Create one shared `createAvileo` client for loaders/helpers and mount one
    `AvileoProvider` at the React root.
 7. Build the smallest vertical slice first: business profile + catalog. Add
    cart, checkout, presence, or assistant only when requested.
 8. Validate tests, typecheck, and production build before deployment. Deployment
    remains owned by the target application/provider.
+
+The install command below is the published fallback. For a local SDK or backend,
+follow [TanStack Start storefront](references/tanstack-start.md) before adding
+the dependency; never assume a local package automatically targets a local API.
 
 ## Quick start
 
