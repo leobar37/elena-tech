@@ -1,0 +1,77 @@
+/*
+ * Tailwind v4 token block — copy to `src/styles/index.css` (or `src/index.css`).
+ *
+ * This is the ONE place to re-theme. Components consume tokens through
+ * utilities (`bg-surface`, `text-ink`, `rounded-card`, `shadow-card`), never
+ * hardcoded values. Replace the placeholder oklch() numbers with the brand's
+ * palette; keep the token NAMES stable.
+ *
+ * oklch(L C H): L 0–1 lightness, C chroma, H hue degrees. Prefer tinted
+ * neutrals — avoid pure black (#000) and pure white (#fff).
+ */
+@import 'tailwindcss';
+
+/* If the site uses the Avileo SDK assistant surface, also import its styles:
+ * @import '@tarileo/avileo-sdk/react/styles.css';
+ */
+
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, 'Noto Sans',
+    sans-serif;
+  --font-serif: ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+
+  /* Neutral surfaces + text — tinted, never pure black/white. */
+  --color-surface: oklch(0.98 0.006 80);
+  --color-surface-raised: oklch(0.995 0.004 85);
+  --color-surface-muted: oklch(0.95 0.008 78);
+  --color-ink: oklch(0.28 0.02 60);
+  --color-ink-soft: oklch(0.52 0.02 62);
+  --color-line: oklch(0.9 0.01 78);
+
+  /* Brand — swap these first. */
+  --color-brand: oklch(0.58 0.14 42);
+  --color-brand-strong: oklch(0.5 0.15 40);
+  --color-brand-ink: oklch(0.98 0.01 60); /* text on brand */
+  --color-brand-soft: oklch(0.93 0.04 50);
+
+  /* Status. */
+  --color-positive: oklch(0.55 0.11 155);
+  --color-warning: oklch(0.62 0.12 75);
+  --color-danger: oklch(0.55 0.15 28);
+
+  --radius-card: 1rem;
+  --radius-control: 0.7rem;
+
+  --shadow-card: 0 1px 2px oklch(0.28 0.02 60 / 0.06), 0 8px 24px oklch(0.28 0.02 60 / 0.06);
+  --shadow-raised: 0 1px 2px oklch(0.28 0.02 60 / 0.08), 0 12px 32px oklch(0.28 0.02 60 / 0.1);
+}
+
+@layer base {
+  body {
+    margin: 0;
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Visible focus for every interactive element. */
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Reduced motion is a hard requirement, not a nicety. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
