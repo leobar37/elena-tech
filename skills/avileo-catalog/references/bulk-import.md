@@ -5,6 +5,12 @@ whether it came from user research, a supplier file, a spreadsheet, another
 API, or a scraper. Avileo owns only normalization and catalog import; it does
 not require, invoke, or integrate with the source system.
 
+For editing just an existing product's gallery, use the
+[single product gallery workflow](images.md#update-one-product-gallery-with-local-files)
+instead: local validation, temporary staging, one product-update approval, then
+apply its canonical payload without `--from`. Do not create a bulk import or
+separate permanent asset approvals just to replace that gallery.
+
 ## Normalize before preview
 
 1. Keep at most 100 product aggregates in the input file.
@@ -45,10 +51,24 @@ one. It lets later previews resolve the same product without guessing from a
 similar name. Omit fields that were not supplied or verified; do not invent
 cost, stock, images, descriptions, variants, or identifiers.
 
+### Categories in the same import
+
+`category` is optional: a product without it imports uncategorized. When it is
+supplied as `{ "name": "..." }`, the import apply resolves it case-insensitively
+against the business categories and **creates any missing category inside the
+same single import approval**. Never pre-create categories with separate
+proposals before an import; that fragments one approval into many and none of
+them are needed. Only `category.id` (a UUID returned by the business) is
+validated for ownership, so prefer names from the source list.
+
+When the source list has no category information at all, do not block: propose
+a small category grouping to the user, include it as `category.name` in the
+same import input, and let them approve or strip it in the preview review.
+
 ## Create a durable preview
 
 ```sh
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog import preview --from products-for-avileo.json --json
+avileo catalog import preview --from products-for-avileo.json --json
 ```
 
 This server-side preview does not create catalog records. Review every returned
@@ -67,13 +87,13 @@ Use the exact identifier returned by the reviewed preview:
 
 ```sh
 # Non-applying local validation
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog import apply <IMPORT_ID> --json
+avileo catalog import apply <IMPORT_ID> --json
 
 # Create the server proposal; this still does not mutate the catalog
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog import apply <IMPORT_ID> --apply --json
+avileo catalog import apply <IMPORT_ID> --apply --json
 
 # Only after the human approves that proposal in Avileo
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog import apply <IMPORT_ID> --apply --approval-id <APPROVAL_ID> --json
+avileo catalog import apply <IMPORT_ID> --apply --approval-id <APPROVAL_ID> --json
 ```
 
 The first command validates locally. The second returns the server-generated
@@ -83,7 +103,7 @@ command queues the durable import, using the approved proposal identifier.
 ## Poll and report
 
 ```sh
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog import status <IMPORT_ID> --json
+avileo catalog import status <IMPORT_ID> --json
 ```
 
 Poll with the same preview-returned identifier until the status is terminal.

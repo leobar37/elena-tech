@@ -7,14 +7,14 @@ to mutate anything.
 
 ## Evidence gate
 
-Use the CLI prefix selected for the session. The published fallback is shown
-below. Start with the closed business boundary and the mode-aware profile:
+Use the verified CLI prefix selected for the session in place of the `avileo`
+shorthand below. Start with the closed business boundary and the mode-aware profile:
 
 ```sh
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 business show --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 business profile show --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog product list --limit 25 --offset 0 --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog category list --json
+avileo business show --json
+avileo business profile show --json
+avileo catalog product list --limit 25 --offset 0 --json
+avileo catalog category list --json
 ```
 
 Confirm the granted read actions before requesting more resources. Read a full
@@ -124,9 +124,9 @@ Preview first, then create the proposal only after the user confirms the exact
 copy:
 
 ```sh
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 business profile update --from profile-update.json --json
+avileo business profile update --from profile-update.json --json
 PROPOSAL_FILE="$(mktemp)"
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 business profile update --from profile-update.json --apply --json | tee "$PROPOSAL_FILE"
+avileo business profile update --from profile-update.json --apply --json | tee "$PROPOSAL_FILE"
 jq -r '.data.approvalUrl' "$PROPOSAL_FILE"
 ```
 
@@ -140,8 +140,8 @@ After explicit approval in Avileo, apply that exact operation and re-read the
 profile:
 
 ```sh
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 operation apply "$APPROVAL_ID" --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 business profile show --json
+avileo operation apply "$APPROVAL_ID" --json
+avileo business profile show --json
 ```
 
 A changed payload needs a new proposal. Never interpret a recommendation, draft

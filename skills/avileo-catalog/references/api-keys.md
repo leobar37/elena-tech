@@ -2,11 +2,11 @@
 
 Choose credentials by operation, never by convenience.
 
-| Prefix       | Audience                                    | Boundary                                                        |
-| ------------ | ------------------------------------------- | --------------------------------------------------------------- |
-| `avileo_pk_` | Public catalog, storefront, browser and SDK | Publishable. It cannot administer Avileo or create credentials. |
-| `avileo_sk_` | Trusted server-side agent for one business  | Secret. Inject only as `AVILEO_AGENT_API_KEY`.                  |
-| `sak_`       | Cross-product System Admin operator         | Never use it with the tenant Agent API or catalog CLI.          |
+| Prefix       | Audience                                    | Boundary                                                                        |
+| ------------ | ------------------------------------------- | ------------------------------------------------------------------------------- |
+| `avileo_pk_` | Public catalog, storefront, browser and SDK | Publishable. It cannot administer Avileo or create credentials.                 |
+| `avileo_sk_` | Trusted server-side agent for one business  | Secret. Obtain through device pairing or inject only as `AVILEO_AGENT_API_KEY`. |
+| `sak_`       | Cross-product System Admin operator         | Never use it with the tenant Agent API or catalog CLI.                          |
 
 ## Scope and intent routing
 

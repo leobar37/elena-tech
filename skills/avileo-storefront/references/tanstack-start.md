@@ -11,7 +11,6 @@ It already provides the composition below (shared client, provider, catalog
 routes, guest cart, checkout, optional assistant, tests and build config) with
 a neutral theme. Use the manual scaffold only when the starter does not fit:
 
-
 ```sh
 npx @tanstack/cli@latest create
 ```

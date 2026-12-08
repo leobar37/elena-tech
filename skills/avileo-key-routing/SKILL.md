@@ -6,7 +6,7 @@ description: >
   integration, automation, or agent when the available key type is uncertain.
 license: MIT
 metadata:
-  version: '0.1.1'
+  version: '0.1.3'
 ---
 
 # Avileo API key routing
@@ -26,12 +26,33 @@ transmit a raw key.
 
 ## Catalog agent route
 
-For a catalog request, use `avileo_sk_` only when the host can inject it as
-`AVILEO_AGENT_API_KEY`. Then delegate the operation to `avileo-catalog`.
+First require a verified compatible CLI artifact and an activated API destination,
+or an explicitly authorized local-source target, under `avileo-catalog`'s
+package-resolution contract. A checkout version does not prove publication.
+Only then prefer device pairing: `auth login --base-url <portal-origin> --json`
+pins that origin and stores the key locally. When the authorized host cannot run
+pairing, use `avileo_sk_` injected as `AVILEO_AGENT_API_KEY`. Do not bypass an
+unavailable destination or package by injecting a key or falling back to Avileo.
 
 Never accept a raw key in a prompt, command argument, JSON file, log, or URL.
 The catalog skill confirms the tenant, mode, effective capability, and exact
-scope before acting.
+action before acting (for example `catalog:read`, `catalog:write` or
+`sales:read`).
+
+## Read-only sales route
+
+`sales:read` is a read-only action: v1 defines no `sales:write`, no PII reveal
+scope and no payment action. Prefer `avileo sales list --json` and
+`avileo sales get <id> --json`, or the equivalent `GET /api/v1/agent/sales` and
+`GET /api/v1/agent/sales/:id`.
+
+Treat the result as final: customer data is masked server-side (`name`, partial
+`phone`, `address: null`), so never ask for, infer or reconstruct `dni`,
+WhatsApp usernames, notes, metadata, full addresses, payment proofs or refunds.
+Reading a sale is not payment capture or refund. The Agent Key fixes the tenant,
+so never send `businessId`; a foreign or unknown id returns 404 and a key
+without `sales:read` returns 403. Stop and report the boundary instead of
+retrying with another key.
 
 ## Public client route
 

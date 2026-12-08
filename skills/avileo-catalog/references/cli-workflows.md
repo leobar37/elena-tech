@@ -1,8 +1,8 @@
 # Complete CLI workflows
 
-Select the CLI prefix once using [local development](local-development.md);
-otherwise use the pinned `@tarileo/avileo-catalog-cli@0.3.1` fallback shown
-below. Request `--json` on every invocation. Replace angle-bracket values only
+Select the verified CLI prefix once using [local development](local-development.md).
+The `avileo` shorthand below means that same prefix; it is not an npm fallback
+or a publication claim. Request `--json` on every invocation. Replace angle-bracket values only
 with identifiers returned by an earlier read. Never invent IDs or put a secret
 in a command or input file.
 
@@ -17,28 +17,29 @@ exit code `2`; non-retryable authorization or validation failures use exit code
 Use reads before mutations and keep list queries bounded.
 
 ```sh
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 business show --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 business profile show --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog product list --limit 25 --offset 0 --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog product get <PRODUCT_ID> --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog variant list <PRODUCT_ID> --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog variant get <VARIANT_ID> --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog category list --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog category get <CATEGORY_ID> --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog tag list --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog tag get <CATEGORY_ID> --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog asset list --limit 25 --offset 0 --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog asset get <ASSET_ID> --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog inventory get <VARIANT_ID> --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog inventory movements <VARIANT_ID> --limit 25 --offset 0 --json
+avileo business show --json
+avileo business profile show --json
+avileo catalog product list --limit 25 --offset 0 --json
+avileo catalog product get <PRODUCT_ID> --json
+avileo catalog variant list <PRODUCT_ID> --json
+avileo catalog variant get <VARIANT_ID> --json
+avileo catalog category list --json
+avileo catalog category get <CATEGORY_ID> --json
+avileo catalog tag list --json
+avileo catalog tag get <CATEGORY_ID> --json
+avileo catalog asset list --limit 25 --offset 0 --json
+avileo catalog asset get <ASSET_ID> --json
+avileo catalog inventory get <VARIANT_ID> --json
+avileo catalog inventory movements <VARIANT_ID> --limit 25 --offset 0 --json
 ```
 
 ## JSON input rules
 
 - Represent money, quantity, and stock values as JSON strings such as `"12.50"`
   or `"-2"`, never JSON numbers.
-- Use only IDs returned by the CLI. Gallery fields accept at most eight unique
-  asset IDs.
+- Use only IDs returned by the CLI. Galleries accept at most eight unique
+  references. Product updates may mix local `file` sources and existing `asset`
+  sources in `images`; paths are resolved locally, never sent to the API.
 - Direct product and variant payloads never include a tenant ID, key, source
   URL, or retry identifier. Unknown fields are rejected.
 - Store temporary payloads outside source control and omit supplier-sensitive
@@ -61,9 +62,9 @@ Preview the diff, create a proposal, wait for explicit approval in Avileo, and
 then apply the returned operation ID:
 
 ```sh
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 business profile update --from profile-update.json --json
+avileo business profile update --from profile-update.json --json
 PROPOSAL_FILE="$(mktemp)"
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 business profile update --from profile-update.json --apply --json | tee "$PROPOSAL_FILE"
+avileo business profile update --from profile-update.json --apply --json | tee "$PROPOSAL_FILE"
 jq -r '.data.approvalUrl' "$PROPOSAL_FILE"
 ```
 
@@ -75,8 +76,8 @@ and parse `.data.approvalUrl` before showing the link.
 Only after the human approves that exact URL:
 
 ```sh
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 operation apply <APPROVAL_ID> --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 business profile show --json
+avileo operation apply <APPROVAL_ID> --json
+avileo business profile show --json
 ```
 
 The read requires `business:read`; the proposal requires `catalog:write`.
@@ -107,21 +108,22 @@ A product may include its initial variants:
 Preview, describe the exact result, obtain explicit approval, then apply:
 
 ```sh
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog product create --from product.json --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog product create --from product.json --apply --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog product update <PRODUCT_ID> --from update.json --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog product update <PRODUCT_ID> --from update.json --apply --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog product deactivate <PRODUCT_ID> --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog product deactivate <PRODUCT_ID> --apply --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog variant create <PRODUCT_ID> --from variant.json --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog variant create <PRODUCT_ID> --from variant.json --apply --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog variant reorder <PRODUCT_ID> --from reorder.json --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog variant reorder <PRODUCT_ID> --from reorder.json --apply --json
+avileo catalog product create --from product.json --json
+avileo catalog product create --from product.json --apply --json
+avileo catalog product update <PRODUCT_ID> --from update.json --json
+avileo catalog product update <PRODUCT_ID> --from update.json --apply --json
+avileo catalog product deactivate <PRODUCT_ID> --json
+avileo catalog product deactivate <PRODUCT_ID> --apply --json
+avileo catalog variant create <PRODUCT_ID> --from variant.json --json
+avileo catalog variant create <PRODUCT_ID> --from variant.json --apply --json
+avileo catalog variant reorder <PRODUCT_ID> --from reorder.json --json
+avileo catalog variant reorder <PRODUCT_ID> --from reorder.json --apply --json
 ```
 
 An update may include only changed fields. Nullable fields can be cleared with
-`null`; an empty `imageAssetIds` clears a gallery. A reorder payload must contain
-the complete current variant permutation:
+`null`. For galleries, omit both image fields to preserve the existing gallery;
+`images: []` (or legacy `imageAssetIds: []`) explicitly clears it. Never combine
+both fields. A reorder payload must contain the complete current variant permutation:
 
 ```json
 { "variantIds": ["<VARIANT_ID_A>", "<VARIANT_ID_B>"] }
@@ -133,30 +135,50 @@ Category payloads use `name` and optional `color`. Tag payloads require both.
 Read the target and preserve assignment guards before update or deletion.
 
 ```sh
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog category create --from category.json --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog category create --from category.json --apply --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog tag update <TAG_ID> --from tag.json --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog tag update <TAG_ID> --from tag.json --apply --json
+avileo catalog category create --from category.json --json
+avileo catalog category create --from category.json --apply --json
+avileo catalog tag update <TAG_ID> --from tag.json --json
+avileo catalog tag update <TAG_ID> --from tag.json --apply --json
 ```
 
 ## Images
 
-Validate a local upload before applying it. For a remote image, put only its
-public HTTPS URL in `asset-url.json`. Do not include credentials or local paths.
+For a product update, prefer one complete gallery proposal over separate asset
+uploads. In `gallery.json`, include two local files and any asset to retain:
 
 ```json
-{ "url": "<PUBLIC_HTTPS_IMAGE_URL>" }
+{
+  "images": [
+    { "kind": "file", "path": "./photos/front.jpg" },
+    { "kind": "file", "path": "./photos/detail.png" },
+    { "kind": "asset", "assetId": "<EXISTING_ASSET_ID>" }
+  ]
+}
 ```
 
 ```sh
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog asset upload --file ./product.png --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog asset upload --file ./product.png --apply --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog asset import-url --from asset-url.json --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog asset import-url --from asset-url.json --apply --json
+avileo catalog product get <PRODUCT_ID> --json
+avileo catalog product update <PRODUCT_ID> --from gallery.json --json
+avileo catalog product update <PRODUCT_ID> --from gallery.json --apply --json
+# Show the literal returned approvalUrl; wait for approval in Avileo
+avileo operation status <APPROVAL_ID> --json
+avileo catalog product update <PRODUCT_ID> --apply --approval-id <APPROVAL_ID> --json
+avileo catalog product get <PRODUCT_ID> --json
 ```
 
-Use the returned asset ID in a later product or variant payload. Never treat an
-imported URL as a product identity.
+The complete array replaces the gallery in order; the first entry is the cover.
+All JSON and files validate before any upload: JPEG, PNG, WebP or GIF signatures,
+up to 5 MiB each and eight unique gallery references. Without `--apply` there
+is no upload or proposal. With it, files stage once and one operation is proposed.
+Apply **without `--from`** so the CLI uses the approved canonical payload without
+reuploading or silently ignoring changed files. A changed payload needs a new
+proposal. Generic `operation apply` does not apply product updates.
+
+The backend binds staged image hashes and expiry to the approval, copies
+approved images into permanent assets, and cleans eligible server temporaries
+through its cleanup queue/job. Neither local files nor permanent copies are
+deleted by that job. See [Images and galleries](images.md) for standalone asset
+uploads and URL imports; direct product updates do not accept URL sources.
 
 ## Inventory
 
@@ -177,10 +199,10 @@ An adjustment applies a signed delta; a set protects against stale writes with
 ```
 
 ```sh
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog inventory adjust <VARIANT_ID> --from adjust.json --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog inventory adjust <VARIANT_ID> --from adjust.json --apply --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog inventory set <VARIANT_ID> --from set.json --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog inventory set <VARIANT_ID> --from set.json --apply --json
+avileo catalog inventory adjust <VARIANT_ID> --from adjust.json --json
+avileo catalog inventory adjust <VARIANT_ID> --from adjust.json --apply --json
+avileo catalog inventory set <VARIANT_ID> --from set.json --json
+avileo catalog inventory set <VARIANT_ID> --from set.json --apply --json
 ```
 
 ## Durable bulk import
@@ -190,10 +212,10 @@ only by an explicit product ID or stored external reference, never merely by
 similar name or SKU.
 
 ```sh
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog import preview --from import.json --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog import apply <IMPORT_ID> --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog import apply <IMPORT_ID> --apply --json
-npx --yes @tarileo/avileo-catalog-cli@0.3.1 catalog import status <IMPORT_ID> --json
+avileo catalog import preview --from import.json --json
+avileo catalog import apply <IMPORT_ID> --json
+avileo catalog import apply <IMPORT_ID> --apply --json
+avileo catalog import status <IMPORT_ID> --json
 ```
 
 Review and approve the returned durable preview before apply. Use exactly its
